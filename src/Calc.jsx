@@ -25,7 +25,8 @@ const calc = () => {
         }
     }
     return (
-        <><div className="container">
+        <>
+        <h1><center>CALCULATOR</center></h1><div className="container">
             <div>
                 <label className="name">Number1</label>
                 <input type="number" placeholder='enter the number1' value={num1} onChange={(e)=>setNum1(Number(e.target.value))}></input>
