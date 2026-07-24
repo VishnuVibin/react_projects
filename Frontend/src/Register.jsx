@@ -1,4 +1,4 @@
-import React from 'react'
+import React, { useEffect } from 'react'
 import { useState } from 'react';
 import './Register.css'
 const Register = () => {
@@ -11,18 +11,35 @@ const Register = () => {
           email:email,
           phone:phno
         };
-        localStorage.setItem("user",JSON.stringify(user));
-        alert("Registration successful ");
+        var users=JSON.parse(localStorage.getItem("users"));
+        if (users === null) {
+        users = [];
     }
+        users.push(user);
+        localStorage.setItem("users",JSON.stringify(users));
+        alert("Registration successful ");
+
+      }
+
+
+
+      console.log(localStorage.getItem("users"));
+      
+
+
   return (
-    <><div className="container"><center><h1>REGISTER</h1></center>
+    <>
+    <form onSubmit={store}>
+    <div className="container"><center><h1>REGISTER</h1></center>
     <label>Name</label>
     <input type="text" placeholder="enter your name" value={name} onChange={(e)=>setName(e.target.value)}  />
     <label>Email</label>
     <input type="email" placeholder="enter the mail id" value={email} onChange={(e)=>setEmail(e.target.value)}  />
     <label>PH NO</label>
-    <input type="tel" placeholder="enter the phone number" value={phno} onChange={(e)=>setNo(Number(e.target.value))}   />
-    <button onClick={store}>Submit</button></div>
+    <input type="tel" placeholder="enter the phone number" value={phno} onChange={(e)=>setNo(e.target.value)}   />
+    <input type="text"/>
+    <button type='submit' >Submit</button></div>
+    </form>
     </> 
   )
 }
