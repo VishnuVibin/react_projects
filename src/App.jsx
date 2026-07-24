@@ -6,13 +6,15 @@ import heroImg from './assets/hero.png'
 // import Demo from './Demo.jsx'
 import Calc from './Calc.jsx'
 import Counter from './Counter.jsx'
-
+import Register from './Register.jsx'
 function App() {
   return (
     <>
     {/* <Demo /> */}
     <Calc />
     <Counter/>
+    <Register/>
+
     </>
   )
 }
